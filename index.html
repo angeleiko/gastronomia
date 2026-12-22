@@ -5112,19 +5112,10 @@
         }).join('')}
       `;
 
-      // Bind mode toggle appearance
+      // Modo Aluno travado na versão comercial (botão de edição sempre oculto)
+      state.editMode = false;
       const modeBtn = document.getElementById('btn-toggle-mode');
-      const modeLabel = document.getElementById('mode-label');
-      const shareModeText = document.getElementById('share-mode-btn-text');
-      if (state.editMode) {
-        modeBtn.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-medium border border-gold/40 bg-gold/10 text-navy hover:bg-gold/15 transition';
-        modeLabel.textContent = 'Modo Professora';
-        if (shareModeText) shareModeText.textContent = 'Ativar Modo Aluno (leitura)';
-      } else {
-        modeBtn.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-medium border border-sage/30 bg-sageBg text-sage hover:opacity-90 transition';
-        modeLabel.textContent = 'Modo Aluno';
-        if (shareModeText) shareModeText.textContent = 'Voltar para Modo Professora';
-      }
+      if (modeBtn) modeBtn.className = 'hidden';
 
       document.querySelectorAll('[data-mod-nav]').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -7768,11 +7759,7 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
-    document.getElementById('btn-toggle-mode').addEventListener('click', () => {
-      state.editMode = !state.editMode;
-      render();
-      showToast(state.editMode ? 'Modo Professora ativado.' : 'Modo Aluno (leitura) ativado.');
-    });
+    // Alternância de Modo Professora desativada na versão comercial de aluno
 
     // ================= THEME TOGGLE (CLARO / ESCURO) =================
     const THEME_KEY = 'caderno_gastronomia_theme';
